@@ -1,0 +1,67 @@
+KUBERNETES
+What is it?
+
+Prior to containers apps were run on VMs.
+
+Containerization: 
+
+In the Past
+- Don't need an entire OS and can multiple containers on 1 Vm and we had docker containers inside of those VMs.
+- VM runs Os and the containers use OS and share the compute resources.
+- Issue came when you want to scale this out. So we built out multiple of these VMs.
+- We were pushing yaml playbooks to do this.
+- Issue with routing traffic and load balancers were used 
+- Still not as scalable
+- When upgrading had to turn off the vm to update a lot of manual work
+
+Kubernetes:
+- system to solve the problem of multiple vms and containers
+- kubernetes = operating system of the cloud.
+- A bunch of VMs that are able to communicate properly with each other and divide their workload.
+- Separate from network.
+- Kubernetes:under the hood still bunch of VMs (running types of linux) but you have a control plane now. 
+- Those VMs are basically our worker nodes.
+- Tell kubernetes i want three replicas of this image (linkedin) >> You are defining this in a yaml file >> Contorl plan takes this request and says i have these nodes here and where is the most suitable/ capacity to do this >> it schedules one here and one there and will shift it around 
+- You tell it a desired state and it figures it out.
+- Power is an application that needs to run in a few 100 docker containers. 
+- Take request calculate nodes it will need and it will  add the nodes for you.
+- When done is desired config format yaml when it fails kubernetes will register 
+Example:
+Newspaper website ppl look at newspaper in the morinig and at lunch it goes up and in the evening it might increase again
+- Our app might not neeed full capacity everyday. Kubernetes can scale up and down.
+- Scale out cluster then were able to handle the requests. Based on requests, time of day.
+
+Namespace = logical way to separate things in a cluster. 
+
+To create a pod in kubernetes = kubectl run <NAME> --image=nginx
+ image is the location in the docker registry
+ 
+ Pods = are the smallest element of compute on the kubernetes cluster.
+ - Scheduled on the nodes
+ - deploy apps on pods
+ - more than a single container. 
+ - Several containers form a pod as well as other resources.
+ - init container: certain processes must run before a container can come out. checks for connection to a postgres db is up then it will succeed but if not it will fail and not create the container.
+ 
+ Kubectl run = control node handles that requests (api server)
+ kubeconfig = kubectl is reading this file and it says i need to send a request to an api server and find it on my local desktop >> api server takes request and send to scheduler to schedule a pod on a node. 
+ API Server talks to scheduler and scheduler takes the request and decides which node it must be run on. 
+ 
+ Rancher Desktop - provisions cluster (exposes port 6443) -routes traffic to api server running on that cluster
+	 Cluster
+	 	Control Plane - Kubernetes cluster contains etcd (brain), scheduler, and API server (port 6443)
+	 		Node
+	 			Pod
+	 			
+Pod as YAML
+
+kubectl run nginx-yaml --image=nginx --dry-run=client -o yaml  
+- used for creating example pod yaml for us to use.
+
+dryrun as client it will give us a diff
+if do dryrun as server it will apply to kubernetes cluster and delete after.
+
+	 			
+ 			
+ 			
+
