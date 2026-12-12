@@ -1,0 +1,19 @@
+**Deployments**
+
+Definition: How to orchestrate containers.
+
+kubectl create deploy -h
+* see how to create deployments.
+
+Create a deployment with name and image and tell the deployment it needs to be 3 replicas
+* A deployment is a way of definisng the desired state to kubernetes.
+* I want 3 pieces of this image running at all times.
+
+Example: kubectl create deploy test --image=httpd --replicas=3
+
+kubectl edit deploy test
+used to edit the deployment yaml
+
+kubectl get deploy test
+used to retrieve to details of a deployment
+

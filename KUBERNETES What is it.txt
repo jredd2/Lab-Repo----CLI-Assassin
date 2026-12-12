@@ -55,11 +55,29 @@ To create a pod in kubernetes = kubectl run <NAME> --image=nginx
 	 			
 Pod as YAML
 
-kubectl run nginx-yaml --image=nginx --dry-run=client -o yaml  
+kubectl run nginx-yaml --image=nginx --dry-run=client -o yaml | sudo tee name.yaml
 - used for creating example pod yaml for us to use.
 
 dryrun as client it will give us a diff
 if do dryrun as server it will apply to kubernetes cluster and delete after.
+
+Apply to kubernetes cluster
+kubectl create -f nginx.yaml
+-f = file flag
+*This only creates it.
+kubectl apply -f nginx.yaml
+-f = file flag
+* apply will also detect changws between two and modify them.
+
+if you edit the yaml file you run the same kubectl apply command and it willapply the new changes.
+
+Interacting with Pods
+
+kubectl exec -it nginx-yaml -- /bin/bash
+- interactively access your pods
+
+
+
 
 	 			
  			
