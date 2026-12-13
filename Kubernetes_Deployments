@@ -17,3 +17,12 @@ used to edit the deployment yaml
 kubectl get deploy test
 used to retrieve to details of a deployment
 
+
+Kubectl delete deploy test
+- delete the deployment
+
+kubectl create deploy name --image=httpd --replicas=10 --dry-run=client -o yaml 
+create a template yaml for a deployment
+
+Replica Set = Kubernetes manages the deployment of pods.
+- Under the hood it creates a replica set.
