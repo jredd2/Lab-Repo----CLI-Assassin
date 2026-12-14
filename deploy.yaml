@@ -9,13 +9,18 @@ spec:
   selector:
     matchLabels:
       app: deploytest
-  strategy: {}
   template:
     metadata:
       labels:
         app: deploytest
     spec:
       containers:
-      - image: httpd
+      - image: httpd:alpine3.18
         name: httpd
-        resources: {}
+        command: ["/bin/bash", "-c"] #override default command
+        args: ["sleep 5; exit 1"] #sleep for 30 seconds then exit with an error
+  strategy: 
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1 
