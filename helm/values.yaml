@@ -1,0 +1,7 @@
+# -- Default values for homarr
+# -- Declare variables to be passed into your templates.
+
+# -- Number of replicas
+replicaCount: 2
+podLabels:
+  hello: world
