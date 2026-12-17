@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: grafana
+    svc: LoadBalancer
+    vs: 3d
+  name: grafana-loadbalancer
+  namespace: monitoring
+spec:
+  ports:
+  - port: 3000
+    protocol: TCP
+    targetPort: 3000
+  selector:
+    app.kubernetes.io/instance: prometheus-stack
+    app.kubernetes.io/name: grafana
+    app.kubernetes.io/version: 13.4.0
+  type: LoadBalancer
